@@ -28,9 +28,13 @@ cask "stretchly" do
   ]
 
   caveats <<~EOS
-    Stretchly is not signed with an Apple Developer certificate.
-    macOS Gatekeeper may block it from opening. To allow it, run:
-      xattr -dr com.apple.quarantine /Applications/Stretchly.app
-    or right-click the app and choose "Open".
+    Stretchly is ad-hoc signed without an Apple Developer ID certificate.
+    If macOS says it can't verify Stretchly or its developer, continue only
+    if you trust this copy. In System Settings > Privacy & Security, choose
+    "Open Anyway" for Stretchly.
+
+    If "Open Anyway" is unavailable for that warning, you can remove
+    Stretchly's quarantine flag in Terminal.
+      xattr -dr com.apple.quarantine "#{appdir}/Stretchly.app"
   EOS
 end
